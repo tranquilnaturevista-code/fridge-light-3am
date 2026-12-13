@@ -45,6 +45,13 @@ def gate_problems(text: str) -> list[str]:
         problems.append("entry must be a single line")
     if any(ord(ch) < 32 or ord(ch) == 127 for ch in text):
         problems.append("entry must not contain control characters")
+    # Revision: guard the four beats the judges compare — the light's
+    # voice, the leftover, the mumbled excuse, and the breakfast blame
+    # must all stay explicit if the line is ever edited again.
+    for beat in ("3 a.m.", "meatloaf sandwich", "label said eat me",
+                 "blaming Mia at breakfast", "your handwriting"):
+        if beat not in text:
+            problems.append("entry lost a required beat: %r" % beat)
     return problems
 
 
